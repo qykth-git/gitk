@@ -8384,7 +8384,8 @@ proc parseblobdiffline {ids line} {
         makediffhdr $fname $ids
 
     } elseif {![string compare -length 16 "* Unmerged path " $line]} {
-        set fname [convertfrom utf-8 [string range $line 16 end]]
+        set line [convertfrom utf-8 $line]
+        set fname [string range $line 16 end]
         $ctext insert end "\n"
         set curdiffstart [$ctext index "end - 1c"]
         lappend ctext_file_names $fname
